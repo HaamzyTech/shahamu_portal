@@ -1,0 +1,19 @@
+
+node_modules
+.DS_Store
+dist
+dist-ssr
+
+# Environment files
+.env.dev
+.env.staging
+.env.prod
+
+
+.nitro
+.tanstack
+.wrangler
+.output
+.vinxi
+__unconfig*
+todos.json

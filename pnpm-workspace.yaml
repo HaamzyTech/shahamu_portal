@@ -1,0 +1,14 @@
+allowBuilds:
+  esbuild: true
+  lightningcss: true
+  '@sentry/cli': true
+  better-sqlite3: true
+packages:
+  - .
+permissions:
+  '@tanstack/react-router':
+    skills: false
+  '@tanstack/react-start':
+    skills: false
+  core-js:
+    build: false

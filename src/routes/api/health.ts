@@ -1,0 +1,21 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { sql } from "drizzle-orm";
+import { db } from "#/db";
+
+export const Route = createFileRoute("/api/health")({
+	server: {
+		handlers: {
+			GET: async () => {
+				try {
+					await db.execute(sql`SELECT 1`);
+					return Response.json({ status: "ok", db: "up" });
+				} catch {
+					return Response.json(
+						{ status: "error", db: "down" },
+						{ status: 503 },
+					);
+				}
+			},
+		},
+	},
+});

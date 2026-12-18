@@ -1,0 +1,24 @@
+# Development: hot reload, source bind-mounted, DB reachable from the host.
+services:
+  db:
+    ports:
+      - "127.0.0.1:${DB_PORT:-5432}:5432"
+
+  migrate:
+    build:
+      context: .
+      target: dev
+    command: ["pnpm", "run", "db:migrate"]
+    volumes:
+      - .:/app
+      - /app/node_modules
+
+  app:
+    build:
+      context: .
+      target: dev
+    ports:
+      - "127.0.0.1:${APP_PORT:-3000}:3000"
+    volumes:
+      - .:/app
+      - /app/node_modules

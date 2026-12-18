@@ -1,0 +1,44 @@
+services:
+  migrate:
+    image: ${IMAGE_NAME:-shahamu-portal}-migrate:${IMAGE_TAG:?set IMAGE_TAG}
+    build:
+      context: .
+      target: migrate
+
+  app:
+    image: ${IMAGE_NAME:-shahamu-portal}:${IMAGE_TAG:?set IMAGE_TAG}
+    build:
+      context: .
+      target: prod
+    ports:
+      - "127.0.0.1:${APP_PORT:-3000}:3000"
+    restart: unless-stopped
+    init: true
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    deploy:
+      resources:
+        limits:
+          cpus: "2"
+          memory: 1G
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  db:
+    deploy:
+      resources:
+        limits:
+          memory: 1G
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"

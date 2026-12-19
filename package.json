@@ -25,6 +25,7 @@
     "db:studio": "drizzle-kit studio"
   },
   "dependencies": {
+    "@better-auth/drizzle-adapter": "^1.7.30",
     "@faker-js/faker": "^10.3.0",
     "@posthog/react": "^1.7.0",
     "@sentry/tanstackstart-react": "^10.67.0",

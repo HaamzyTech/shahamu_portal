@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { GalleryVerticalEnd } from "lucide-react";
+import { LoginForm } from "#/features/auth/components/login-form";
 
 export const Route = createFileRoute("/")({ component: Home });
 
@@ -16,12 +17,14 @@ function Home() {
 					</Link>
 				</div>
 				<div className="flex flex-1 items-center justify-center">
-					<div className="w-full max-w-xs">{/* <LoginForm /> */}</div>
+					<div className="w-full max-w-xs">
+						<LoginForm />
+					</div>
 				</div>
 			</div>
-			<div className="relative hidden bg-muted lg:block">
+			<div className="relative hidden bg-muted lg:block lg:border-l">
 				<img
-					src="/placeholder.svg"
+					src="/assets/auth-img.svg"
 					alt=""
 					className="absolute inset-0 h-full w-full object-cover dark:brightness-[0.2] dark:grayscale"
 				/>

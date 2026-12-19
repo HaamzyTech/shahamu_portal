@@ -10,13 +10,16 @@ pnpm install
 # 1. Build the dev image
 ./scripts/compose.sh dev build
 
-# 2. Generate the first migration from schema.ts (no DB needed)
+# 2. Generate better auth schema
+./scripts/compose.sh dev run --rm --no-deps app pnpm dlx auth generate --config src/lib/auth.ts --output src/db/auth-schema.ts
+
+# 3. Generate the first migration from schema.ts (no DB needed)
 ./scripts/compose.sh dev run --rm --no-deps app pnpm run db:generate --name init
 
-# 3. Start db -> migrate -> app
+# 4. Start db -> migrate -> app
 ./scripts/compose.sh dev up -d
 
-# 4. Check status and logs
+# 5. Check status and logs
 ./scripts/compose.sh dev ps -a
 ./scripts/compose.sh dev logs -f app     # Ctrl+C to stop following
 ```
@@ -29,6 +32,12 @@ curl -s http://127.0.0.1:3000/api/health
 
 ./scripts/compose.sh dev exec db psql -U app -d app -c '\dt'
 # public | todos | table | app
+```
+
+# Create the first admin user
+
+```bash
+./scripts/compose.sh dev exec app pnpm dlx auth create-admin --email admin@example.com --name "Admin" --role admin
 ```
 
 # Run Automated Tests

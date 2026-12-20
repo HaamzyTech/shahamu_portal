@@ -22,7 +22,7 @@ export const auth = betterAuth({
 		enabled: true,
 		// requireEmailVerification: true,
 		revokeSessionsOnPasswordReset: true,
-		disableSignup: true,
+		disableSignUp: true,
 		minPasswordLength: 8,
 		resetPasswordTokenExpiresIn: 10 * 60,
 		autoSignIn: false,

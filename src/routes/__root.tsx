@@ -1,6 +1,7 @@
 import { TanStackDevtools } from "@tanstack/react-devtools";
 import { createRootRoute, HeadContent, Scripts } from "@tanstack/react-router";
 import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools";
+import { Toaster } from "@/components/ui/sonner"
 
 import PostHogProvider from "../integrations/posthog/provider";
 
@@ -39,6 +40,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
 			<body>
 				<PostHogProvider>
 					{children}
+					<Toaster richColors position="top-right" closeButton  />
 					<TanStackDevtools
 						config={{
 							position: "bottom-right",

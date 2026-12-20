@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { GalleryVerticalEnd } from "lucide-react";
 import { LoginForm } from "#/features/auth/components/login-form";
 
-export const Route = createFileRoute("/")({ component: Home });
+export const Route = createFileRoute("/_auth/")({ component: Home });
 
 function Home() {
 	return (

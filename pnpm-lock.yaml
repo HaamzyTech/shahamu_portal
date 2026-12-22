@@ -14,6 +14,9 @@ importers:
       '@faker-js/faker':
         specifier: ^10.3.0
         version: 10.6.0
+      '@opencoredev/email-sdk':
+        specifier: ^3.1.0
+        version: 3.1.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@posthog/react':
         specifier: ^1.7.0
         version: 1.11.3(@types/react@19.3.4)(posthog-js@1.463.0(@types/react@19.3.4)(react@19.3.1))(react@19.3.1)
@@ -886,6 +889,25 @@ packages:
   '@oozcitak/util@11.0.3':
     resolution: {integrity: sha512-nxY0IuSe1WK4Ag5wGx1+fZBQyV2auhuL6ffac97QezSsGHe72T17d84mCXtxguu2eKRR9B8xXt2wp9uiziZMVw==}
     engines: {node: '>=20.0'}
+
+  '@opencoredev/email-sdk@3.1.0':
+    resolution: {integrity: sha512-trIxstDPYaWoy7TpNp1PHB2nwKydQimQ5T67Fo6nz+5uZs4Ebvl2Yd9xWk6HFpqAl0Bi1ivq1a5twUao69VAHw==}
+    engines: {bun: '>=1.1.0', node: '>=20.0.0'}
+    hasBin: true
+    peerDependencies:
+      '@react-email/render': ^2.1.0
+      ai: ^6.0.182 || ^7.0.0
+      react: ^18.0.0 || ^19.0.0
+      react-dom: ^18.0.0 || ^19.0.0
+    peerDependenciesMeta:
+      '@react-email/render':
+        optional: true
+      ai:
+        optional: true
+      react:
+        optional: true
+      react-dom:
+        optional: true
 
   '@opentelemetry/api-logs@0.220.0':
     resolution: {integrity: sha512-CmVa4ImJ+ynfrPMNaAXHET6Bhb44SwzmfyVJFq9ni2jgXJR/l7C6gfVFddNmHP+ZOkP9cf4f9DBe68qVLTHc9w==}
@@ -3103,6 +3125,10 @@ packages:
     resolution: {integrity: sha512-d5F42lBs2joQkGNrIMVwWvM9wfSqvU/a3Lg+1GJMbNhflgOE6riYjwjkfCyNzNpvblWPeLIUn5Z78Rx6mAGXBg==}
     engines: {node: '>=18'}
 
+  nodemailer@10.6.8:
+    resolution: {integrity: sha512-Z4WeCSM29G73P3h4ootS2M78AmFIqj5Th4mPT4oiJCZQr+UARQjS41qrqVGvdnt6roD341TXliqT0tuqD1Gg1A==}
+    engines: {node: '>=20.0.0'}
+
   obug@3.0.0:
     resolution: {integrity: sha512-5vvB5+W7ePv+p3uqxi+RcW1XAzLW0/hxt3/4X4Lc4qHudzOhmBiBwOY6DRob4WnanAEGvNcLjF+KNOufrUoEQw==}
     engines: {node: '>=12.20.0'}
@@ -4248,6 +4274,13 @@ snapshots:
       '@oozcitak/util': 11.0.3
 
   '@oozcitak/util@11.0.3': {}
+
+  '@opencoredev/email-sdk@3.1.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+    dependencies:
+      nodemailer: 10.6.8
+    optionalDependencies:
+      react: 19.3.1
+      react-dom: 19.3.1(react@19.3.1)
 
   '@opentelemetry/api-logs@0.220.0':
     dependencies:
@@ -6335,6 +6368,8 @@ snapshots:
       whatwg-url: 5.0.0
 
   node-releases@2.0.69: {}
+
+  nodemailer@10.6.8: {}
 
   obug@3.0.0: {}
 

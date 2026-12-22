@@ -27,6 +27,7 @@
   "dependencies": {
     "@better-auth/drizzle-adapter": "^1.7.30",
     "@faker-js/faker": "^10.3.0",
+    "@opencoredev/email-sdk": "^3.1.0",
     "@posthog/react": "^1.7.0",
     "@sentry/tanstackstart-react": "^10.67.0",
     "@t3-oss/env-core": "^0.13.10",

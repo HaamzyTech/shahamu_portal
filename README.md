@@ -34,6 +34,12 @@ curl -s http://127.0.0.1:3000/api/health
 # public | todos | table | app
 ```
 
+# Copy package updates to container from file
+
+```bash
+./scripts/compose.sh dev up -d --build -V app
+```
+
 # Create the first admin user
 
 ```bash

@@ -50,8 +50,6 @@ export function LoginForm({
 				form.reset();
 				await router.invalidate();
 			}
-
-			toast.error("Unknown error contact administrator");
 		},
 	});
 
